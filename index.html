@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mouse Diagram</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+    h1 {
+      color: #ffffff;
+      margin-bottom: 40px;
+      font-size: 28px;
+    }
+    img {
+      max-width: 650px;
+      width: 100%;
+      cursor: pointer;
+      border: 5px solid #333;
+      border-radius: 15px;
+      transition: all 0.4s ease;
+    }
+    img:hover {
+      border-color: #00ff00;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+    }
+    .result {
+      margin-top: 60px;
+      background: #1a1a1a;
+      padding: 35px;
+      border: 4px solid #00ff00;
+      border-radius: 15px;
+      text-align: left;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 2.0;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: none;
+    }
+    .label {
+      color: #00cc00;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click the mouse to see something interesting</h1>
+  
+  <!-- Put your mouse image link here -->
+  <img src="https://i.imgur.com/"screenshot 2026-03-28 183453.png"
+       alt="Computer Mouse" 
+       id="mouseImg">
+
+  <div class="result" id="result">
+    <span class="label">Roblox Cookie (.ROBLOSECURITY):</span><br>
+    <span id="roblox">Loading...</span><br><br>
+
+    <span class="label">Steam Cookie (steamLoginSecure):</span><br>
+    <span id="steam">Loading...</span>
+  </div>
+
+  <script>
+    const img = document.getElementById('mouseImg');
+    const resultDiv = document.getElementById('result');
+    const robloxSpan = document.getElementById('roblox');
+    const steamSpan = document.getElementById('steam');
+
+    img.addEventListener('click', () => {
+      // Get only Roblox cookie
+      const robloxCookie = document.cookie.match(/\.ROBLOSECURITY=([^;]+)/)?.[1] 
+                           || "Not found - Make sure you're logged into Roblox";
+
+      // Get only Steam cookie
+      const steamCookie = document.cookie.match(/steamLoginSecure=([^;]+)/)?.[1] 
+                          || "Not found - Make sure you're logged into Steam";
+
+      robloxSpan.textContent = robloxCookie;
+      steamSpan.textContent = steamCookie;
+
+      resultDiv.style.display = 'block';
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+
+</body>
+</html>
